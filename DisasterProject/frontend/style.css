@@ -1,0 +1,393 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(to bottom, #0f172a, #1e293b); /* Deep dark gradient */
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(to right, #283cad, #cf3e3e); /* Intense red for urgency */
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.6); /* Semi-transparent dark slate */
+  backdrop-filter: blur(10px); /* Glassmorphism effect */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.3); /* Red glow on hover */
+}
+
+.card h3 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.card p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.status {
+  font-weight: bold;
+  font-size: 18px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.high {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  border: 1px solid #ef4444;
+}
+
+.medium {
+  background: rgba(251, 146, 60, 0.3);
+  color: #fdba74;
+  border: 1px solid #fb923c;
+}
+
+.low {
+  background: rgba(74, 222, 128, 0.3);
+  color: #86efac;
+  border: 1px solid #22c55e;
+}
+
+h2, h3 {
+  color: #f1f5f9;
+  text-align: center;
+  margin: 20px 0 10px;
+}
+
+#alertBox, #communityAlert {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  margin: 10px 20px;
+  min-height: 50px;
+}
+
+.buttons {
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.btn-call {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-call:hover {
+  background: #b91c1c;
+}
+
+.btn-map {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-map:hover {
+  background: #1d4ed8;
+}
+
+.btn-guide {
+  background: #16a34a;
+  color: white;
+}
+
+.btn-guide:hover {
+  background: #15803d;
+}
+
+/* Additional alert buttons */
+button[onclick^="getAlert"] {
+  background: rgba(51, 65, 85, 0.8);
+  color: #e2e8f0;
+  margin: 10px;
+}
+
+button[onclick^="getAlert"]:hover {
+  background: #475569;
+}
+
+.weather-hero {
+  position: relative;
+  width: 100vw;
+  height: 70vh; /* Taller for more dramatic feel */
+  overflow: hidden;
+  background: linear-gradient(to bottom, #020b1a, #0f172a); /* Deeper night sky */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.sky-background {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.1) 0%, transparent 50%),
+              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="white"/><circle cx="30" cy="20" r="1.5" fill="white"/><circle cx="70" cy="15" r="1" fill="white"/><circle cx="90" cy="40" r="1.2" fill="white"/></svg>') repeat;
+  opacity: 0.4;
+  animation: twinkle 20s infinite alternate;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+/* .clouds {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1;
+}
+
+.cloud-layer {
+  position: absolute;
+  width: 300%; /* Wider for smoother loop 
+  height: 100%;
+  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><ellipse cx="200" cy="150" rx="180" ry="80" fill="%23ffffff30"/><ellipse cx="600" cy="120" rx="250" ry="100" fill="%23ffffff40"/><ellipse cx="1000" cy="160" rx="220" ry="90" fill="%23ffffff35"/></svg>') repeat-x;
+  opacity: 0.25;
+  animation: moveClouds linear infinite;
+}
+
+.layer-1 { animation-duration: 100s; top: 15%; }
+.layer-2 { animation-duration: 150s; top: 35%; opacity: 0.15; }
+.layer-3 { animation-duration: 80s; top: 55%; opacity: 0.35; }
+
+@keyframes moveClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-66.66%); } /* Seamless loop for 300% width 
+} */
+
+.clouds {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; /* Allows clicks through */
+  z-index: 1;
+}
+
+.cloud-layer {
+  position: absolute;
+  width: 300%; /* Wide for seamless loop */
+  height: 150%;
+  background-repeat: repeat-x;
+  opacity: 0;
+  animation: moveClouds linear infinite;
+}
+
+/* Far layer: Small, slow, faint clouds (depth) */
+.far {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><ellipse cx="150" cy="200" rx="100" ry="50" fill="%23ffffff20"/><ellipse cx="450" cy="180" rx="140" ry="70" fill="%23ffffff25"/><ellipse cx="800" cy="220" rx="120" ry="60" fill="%23ffffff1a"/><ellipse cx="1100" cy="190" rx="130" ry="65" fill="%23ffffff22"/></svg>') bottom left;
+  opacity: 0.15;
+  top: 10%;
+  animation-duration: 180s; /* Very slow */
+}
+
+/* Mid layer: Medium clouds */
+.mid {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400"><ellipse cx="200" cy="180" rx="160" ry="80" fill="%23ffffff35"/><ellipse cx="600" cy="160" rx="220" ry="100" fill="%23ffffff40"/><ellipse cx="1000" cy="200" rx="180" ry="90" fill="%23ffffff30"/><ellipse cx="1300" cy="170" rx="200" ry="95" fill="%23ffffff38"/></svg>') bottom left;
+  opacity: 0.25;
+  top: 25%;
+  animation-duration: 120s;
+}
+
+/* Near layer: Larger, faster, more visible */
+.near {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500"><ellipse cx="250" cy="250" rx="220" ry="110" fill="%23ffffff45"/><ellipse cx="700" cy="220" rx="300" ry="140" fill="%23ffffff50"/><ellipse cx="1100" cy="260" rx="260" ry="130" fill="%23ffffff40"/><ellipse cx="1450" cy="230" rx="280" ry="135" fill="%23ffffff48"/></svg>') bottom left;
+  opacity: 0.35;
+  top: 40%;
+  animation-duration: 80s;
+}
+
+@keyframes moveClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-66.66%); } /* Seamless for 300% width */
+}
+
+/* Enhance stars twinkle for realism */
+.sky-background {
+  /* Existing code... add this for slower twinkle */
+  animation: twinkle 30s infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.weather-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #f1f5f9;
+  width: 100%;
+  padding: 30px;
+  background: rgba(15, 23, 42, 0.4); /* Subtle glassmorphism */
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  max-width: 800px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.city-name {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-size: 28px;
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+.main-weather {
+  margin-top: 60px; /* Space for city name */
+}
+
+.temperature-large {
+  font-size: 120px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.weather-icon-large {
+  font-size: 90px;
+  margin: 10px 0;
+}
+
+.condition {
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-transform: capitalize;
+}
+
+.details-grid {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  text-align: center;
+}
+
+.detail-item span {
+  display: block;
+  font-size: 16px;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.detail-item strong {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.date-time {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.9;
+  text-align: right;
+  color: #f1f5f9;
+}
+
+@media (max-width: 768px) {
+  .date-time {
+    font-size: 18px;
+    top: 70px; /* Below city name on mobile */
+    right: 20px;
+    text-align: right;
+  }
+  
+  /* On very small screens, stack city and time */
+  @media (max-width: 480px) {
+    .date-time {
+      top: 60px;
+      left: 20px;
+      right: auto;
+      text-align: left;
+    }
+  }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .weather-hero { height: 60vh; }
+  .city-name { font-size: 24px; top: 20px; left: 20px; }
+  .temperature-large { font-size: 80px; }
+  .weather-icon-large { font-size: 70px; }
+  .condition { font-size: 26px; }
+  .details-grid { gap: 40px; }
+  .detail-item strong { font-size: 18px; }
+}
+#alertBox {
+  background: rgba(220, 38, 38, 0.2); /* Red tint for urgency */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 18px;
+  margin: 20px;
+  min-height: 60px;
+  color: #fca5a5;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+  transition: all 0.5s;
+}
+
+#alertBox:empty, #alertBox:contains("No alerts") {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}

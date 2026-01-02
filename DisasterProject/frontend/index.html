@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Disaster Alert Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FIXED CSS PATH -->
+ <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+<header>
+  <h1>🚨 Disaster Guard</h1>
+</header>
+
+<!-- New Weather Report Section -->
+<!-- New Weather Report Section -->
+<!-- Refined Full-Width Animated Weather Hero (Premium Style) -->
+<div class="weather-hero">
+  <!-- Animated Clouds + Stars Background -->
+  <div class="sky-background"></div>
+  <div class="clouds">
+  <div class="cloud-layer far"></div>    <!-- Distant small clouds -->
+  <div class="cloud-layer mid"></div>    <!-- Medium clouds -->
+  <div class="cloud-layer near"></div>   <!-- Closer larger clouds -->
+</div>
+
+  <!-- Glassmorphism Overlay Content -->
+  <div class="weather-overlay">
+    <div class="city-name" id="cityName">Your Location</div>
+    
+    <div class="date-time" id="dateTime">January 02, 2026 | 14:30</div>
+    <div class="main-weather">
+      <div class="temperature-large" id="temperature">28°</div>
+      <div class="weather-icon-large" id="weatherIcon">☁️</div>
+      <div class="condition" id="weatherCondition">Partly Cloudy</div>
+    </div>
+    
+    <div class="details-grid">
+
+      <div class="detail-item">
+        <span>Humidity</span>
+        <strong id="humidity">65%</strong>
+      </div>
+      <div class="detail-item">
+        <span>Air Quality</span>
+        <strong id="airQuality">Good</strong>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 🔥 LIVE ALERT FROM FIREBASE -->
+
+<h2>Live Alerts</h2>
+<div id="alertBox">No alerts</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 20px;">
+<button onclick="getAlert('cyclone')">🌪 Cyclone Alert</button>
+<button onclick="getAlert('flood')">🌊 Flood Alert</button>
+<button onclick="getAlert('earthquake')">🌍 Earthquake Alert</button>
+</div>
+
+<h3>📡 Latest Community Alert</h3>
+<div id="communityAlert">No alerts yet</div>
+f
+<script>
+setInterval(() => {
+  fetch("http://127.0.0.1:5000/get-latest-alert")
+    .then(res => res.json())
+    .then(data => {
+      if (data) {
+        document.getElementById("communityAlert").innerText =
+          `🚨 ${data.type.toUpperCase()} alert from ${data.location} at ${data.time}`;
+      }
+    })
+    .catch(err => console.log(err));
+}, 5000);
+</script>
+
+<!-- <script>
+  document.getElementById("alertBtn").addEventListener("click", () => {
+    fetch("http://127.0.0.1:5000/trigger-alert")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("alertBox").innerText =
+          data.alert + " | Severity: " + data.severity;
+      })
+      .catch(error => {
+        alert("Backend not reachable");
+        console.error(error);
+      });
+  });
+</script> -->
+
+
+<div class="buttons">
+  <button onclick="makeCall()" class="btn-call">📞 Emergency Call</button>
+  <button onclick="openShelters()" class="btn-map">📍 Safe Shelters</button>
+  <a href="survival.html">
+    <button class="btn-guide">📘 Survival Guide</button>
+  </a>
+</div>
+
+<!-- 🔹 Firebase SDKs
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- 🔹 Custom JS -->
+<!-- <script src="js/firebase.js"></script>
+<script src="js/offline.js"></script> --> -->
+
+<!-- 🔹 Button Logic -->
+<script>
+  function makeCall() {
+    window.location.href = "tel:112"; // India emergency number
+  }
+
+  function openShelters() {
+    window.open("https://www.google.com/maps/search/safe+shelters+near+me");
+  }
+</script>
+
+
+<script>
+  console.log("INLINE SCRIPT LOADED");
+</script>
+
+<!-- <script>
+function getAlert(type) {
+  fetch(`http://127.0.0.1:5000/alert/${type}`)
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("alertBox").innerText =
+        data.message + " | Severity: " + data.severity;
+    })
+    .catch(error => {
+      console.error("Error:", error);
+    });
+}
+</script> -->
+
+<!-- <script>
+function getAlert(type) {
+
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(position => {
+
+    const location =
+      position.coords.latitude.toFixed(4) + ", " +
+      position.coords.longitude.toFixed(4);
+
+    // ✅ SEND ALERT TO BACKEND
+    fetch("http://127.0.0.1:5000/send-alert", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        type: type,
+        location: location
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("alertBox").innerText = data.message;
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Backend not reachable");
+    });
+
+    // ✅ OPEN SURVIVAL GUIDE
+    setTimeout(() => {
+      window.location.href = "survival.html?type=" + type;
+
+    }, 800);
+
+  }, () => {
+    alert("Location permission required for alerts");
+  });
+}
+</script> -->
+<script>
+function getAlert(type) {
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(position => {
+    const location = 
+      position.coords.latitude.toFixed(4) + ", " + 
+      position.coords.longitude.toFixed(4);
+
+    // ✅ Simulate/Show Live Alert Locally
+    let severity = "Moderate";
+    let message = "Alert Triggered! Stay Safe.";
+
+    if (type === 'cyclone') severity = "High";
+    if (type === 'flood') severity = "Moderate";
+    if (type === 'earthquake') severity = "Low";
+
+    document.getElementById("alertBox").innerHTML = 
+      `<strong>🚨 ${type.toUpperCase()} ALERT</strong><br>
+       Location: ${location}<br>
+       Severity: <span style="color: ${severity === 'High' ? 'red' : severity === 'Moderate' ? 'orange' : 'green'};">${severity}</span><br>
+       ${message}`;
+
+    // Optional: Clear after 10 seconds (or keep forever)
+    // setTimeout(() => { document.getElementById("alertBox").innerText = "No alerts"; }, 10000);
+
+    // ✅ Then Open Survival Guide
+    setTimeout(() => {
+      window.location.href = "survival.html?type=" + type;
+    }, 1500); // Delay 1.5 seconds so user sees the alert
+
+  }, () => {
+    alert("Location permission required for alerts");
+  });
+}
+</script>
+
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(function() {
+      alert("Service Worker Registered ✅");
+    })
+    .catch(function(error) {
+      alert("Service Worker FAILED ❌");
+      console.log(error);
+    });
+} else {
+  alert("Service Worker NOT supported");
+}
+</script>
+
+<script>
+setInterval(() => {
+  fetch("http://127.0.0.1:5000/get-latest-alert")
+    .then(res => res.json())
+    .then(data => {
+      if (data) {
+        document.getElementById("communityAlert").innerText =
+          `🚨 ${data.type.toUpperCase()} alert from ${data.location} at ${data.time}`;
+      }
+    })
+    .catch(err => console.log(err));
+}, 5000);
+</script>
+
+<script>
+  // Function to fetch and update weather
+  // function fetchWeather(lat, lon) {
+  //   const apiKey = '646a7801c5174318fb8aac5b119f6243'; // Paste your OpenWeatherMap API key here
+  //   const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`;
+
+  //   fetch(url)
+  //     .then(response => response.json())
+  //     .then(data => {
+  //       // Update temperature
+  //       document.getElementById('temperature').innerText = Math.round(data.main.temp) + '°';
+
+  //       // Update condition
+  //       const condition = data.weather[0].main;
+  //       document.getElementById('weatherCondition').innerText = condition;
+
+  //       // Update icon (simple emoji mapping)
+  //       let icon = '☁️'; // Default
+  //       if (condition.includes('Clear')) icon = '☀️';
+  //       else if (condition.includes('Cloud')) icon = '⛅';
+  //       else if (condition.includes('Rain')) icon = '🌧️';
+  //       else if (condition.includes('Thunderstorm')) icon = '⛈️';
+  //       else if (condition.includes('Snow')) icon = '❄️';
+  //       else if (condition.includes('Mist') || condition.includes('Fog')) icon = '🌫️';
+  //       document.getElementById('weatherIcon').innerText = icon;
+
+  //       // Update details
+  //       document.getElementById('humidity').innerText = `Humidity: ${data.main.humidity}%`;
+  //       document.getElementById('wind').innerText = `Wind: ${Math.round(data.wind.speed * 3.6)} km/h`; // Convert m/s to km/h
+  //     })
+  //     .catch(error => {
+  //       console.error('Weather fetch error:', error);
+  //       // Fallback to static if error (e.g., offline or API issue)
+  //     });
+  // }
+  function fetchWeather(lat, lon) {
+  const apiKey = '646a7801c5174318fb8aac5b119f6243';
+  const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`;
+  const airUrl = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apiKey}`;
+  const reverseGeoUrl = `https://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1&appid=${apiKey}`;
+
+  // Fetch Reverse Geocoding for City Name (runs first for better accuracy)
+  fetch(reverseGeoUrl)
+    .then(res => res.json())
+    .then(geoData => {
+      if (geoData && geoData[0]) {
+        const city = geoData[0].name;
+        const state = geoData[0].state ? ', ' + geoData[0].state : '';
+        document.getElementById('cityName').innerText = city + state || 'Your Location';
+      }
+    })
+    .catch(() => { document.getElementById('cityName').innerText = 'Your Location'; });
+
+  // Existing Weather Fetch (unchanged except description capitalization)
+  fetch(weatherUrl)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('temperature').innerText = Math.round(data.main.temp) + '°';
+      const condition = data.weather[0].description;
+      document.getElementById('weatherCondition').innerText = condition.charAt(0).toUpperCase() + condition.slice(1);
+
+      // Icon mapping (same as before)
+      let icon = '☁️';
+      const main = data.weather[0].main;
+      if (main === 'Clear') icon = '☀️';
+      else if (main === 'Clouds') icon = '⛅';
+      else if (main === 'Rain' || main === 'Drizzle') icon = '🌧️';
+      else if (main === 'Thunderstorm') icon = '⛈️';
+      else if (main === 'Snow') icon = '❄️';
+      document.getElementById('weatherIcon').innerText = icon;
+
+      document.getElementById('humidity').innerText = data.main.humidity + '%';
+      
+    })
+    .catch(() => { /* Keep placeholders */ });
+
+  // Air Quality (unchanged)
+  fetch(airUrl)
+    .then(res => res.json())
+    .then(data => {
+      if (data.list && data.list[0]) {
+        const aqi = data.list[0].main.aqi;
+        const qualityTexts = ['Good', 'Fair', 'Moderate', 'Poor', 'Very Poor'];
+        document.getElementById('airQuality').innerText = qualityTexts[aqi - 1];
+      }
+    })
+    .catch(() => { document.getElementById('airQuality').innerText = 'N/A'; });
+}
+
+  // Get location and fetch weather on page load
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        fetchWeather(lat, lon);
+      },
+      error => {
+        console.error('Location error:', error);
+        // Fallback: Use a default location (e.g., Delhi) if no permission
+        fetchWeather(28.6139, 77.2090); // Change to your default city coords if needed
+      }
+    );
+  } else {
+    // No geolocation support: Use default
+    fetchWeather(28.6139, 77.2090);
+  }
+</script>
+
+<script>
+// Update date and time every minute
+function updateDateTime() {
+  const now = new Date();
+  
+  // Format date: January 02, 2026
+  const options = { year: 'numeric', month: 'long', day: '2-digit' };
+  const date = now.toLocaleDateString('en-US', options);
+  
+  // Format time: 14:30 (24-hour) or 2:30 PM (12-hour) — choose one
+  const time = now.toLocaleTimeString('en-US', { 
+    hour: '2-digit', 
+    minute: '2-digit',
+    hour12: false  // Change to true for AM/PM
+  });
+  
+  document.getElementById('dateTime').innerText = `${date} | ${time}`;
+}
+
+// Initial call
+updateDateTime();
+
+// Update every 60 seconds
+setInterval(updateDateTime, 60000);
+</script>
+
+</body>
+</html>

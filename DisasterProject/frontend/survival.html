@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offline Disaster Survival Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(to bottom, #0f172a, #1e293b);
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+h1 {
+  text-align: center;
+  color: #fca5a5;
+}
+
+.lang-btn {
+  display: block;
+  margin: 10px auto 30px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+section {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+  color: #93c5fd;
+  font-size: 22px;
+}
+
+ul {
+  padding-left: 25px;
+}
+
+li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.btn-back {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  background: #6b7280; /* Neutral gray for 'back' action */
+  color: white;
+}
+
+.btn-back:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  background: #4b5563;
+}
+</style>
+
+
+</head>
+
+<body>
+
+<button class="lang-btn" onclick="toggleLanguage()">🌐 Switch to Hindi</button>
+
+<!-- ================= ENGLISH CONTENT ================= -->
+<div id="english">
+
+<h1>🚨 Disaster Survival Guide (Offline)</h1>
+
+<section id="flood-en">
+  <h2>🌊 Flood</h2>
+  <ul>
+    <li>Move to higher ground immediately.</li>
+    <li>Do not walk or drive through flood water.</li>
+    <li>Switch off electricity and gas supply.</li>
+    <li>Carry clean drinking water.</li>
+    <li>Avoid contact with contaminated water.</li>
+  </ul>
+</section>
+
+<section id="earthquake-en">
+  <h2>🌍 Earthquake</h2>
+  <ul>
+    <li>Drop to the ground, take cover, and hold on.</li>
+    <li>Stay away from windows and heavy objects.</li>
+    <li>If outside, move to an open area.</li>
+    <li>Do not use elevators.</li>
+    <li>After shaking stops, check for injuries.</li>
+  </ul>
+</section>
+
+<section id="fire-en">
+  <h2>🔥 Fire</h2>
+  <ul>
+    <li>Get low to avoid smoke inhalation.</li>
+    <li>Cover nose and mouth with cloth.</li>
+    <li>Do not use elevators.</li>
+    <li>Stop, drop, and roll if clothes catch fire.</li>
+    <li>Call emergency services once safe.</li>
+  </ul>
+</section>
+
+<section id="cyclone-en">
+  <h2>🌪 Cyclone / Storm</h2>
+  <ul>
+    <li>Stay indoors and away from windows.</li>
+    <li>Keep emergency kit ready.</li>
+    <li>Disconnect electrical appliances.</li>
+    <li>Follow official alerts.</li>
+    <li>Evacuate if instructed.</li>
+  </ul>
+</section>
+
+<section id="heatwave-en">
+  <h2>🌡 Heatwave</h2>
+  <ul>
+    <li>Drink plenty of water.</li>
+    <li>Avoid outdoor activity during peak heat.</li>
+    <li>Wear light-colored clothes.</li>
+    <li>Stay in cool or shaded areas.</li>
+    <li>Check on elderly and children.</li>
+  </ul>
+</section>
+
+<section id="pandemic-en">
+  <h2>🦠 Pandemic / Health Emergency</h2>
+  <ul>
+    <li>Maintain personal hygiene.</li>
+    <li>Wear masks if required.</li>
+    <li>Avoid crowded places.</li>
+    <li>Follow health advisories.</li>
+    <li>Keep basic medicines ready.</li>
+  </ul>
+</section>
+
+<section id="power-en">
+  <h2>⚡ Power Failure</h2>
+  <ul>
+    <li>Use battery-powered lights.</li>
+    <li>Keep mobile power banks charged.</li>
+    <li>Avoid opening refrigerators frequently.</li>
+    <li>Unplug electrical devices.</li>
+    <li>Stay calm and conserve resources.</li>
+  </ul>
+</section>
+
+<section id="kit-en">
+  <h2>🎒 Emergency Kit (Always Ready)</h2>
+  <ul>
+    <li>Drinking water</li>
+    <li>Dry food and snacks</li>
+    <li>First aid kit</li>
+    <li>Flashlight and batteries</li>
+    <li>Important documents</li>
+    <li>Mobile charger / power bank</li>
+  </ul>
+</section>
+
+</div>
+
+<!-- ================= HINDI CONTENT ================= -->
+<div id="hindi" style="display:none;">
+
+<h1>🚨 आपदा से बचाव मार्गदर्शिका (ऑफलाइन)</h1>
+
+<section id="flood-hi">
+  <h2>🌊 बाढ़</h2>
+  <ul>
+    <li>तुरंत ऊँचे स्थान पर जाएँ।</li>
+    <li>बाढ़ के पानी में चलने या वाहन चलाने से बचें।</li>
+    <li>बिजली और गैस की सप्लाई बंद करें।</li>
+    <li>साफ पीने का पानी साथ रखें।</li>
+    <li>गंदे पानी से संपर्क न करें।</li>
+  </ul>
+</section>
+
+<section id="earthquake-hi">
+  <h2>🌍 भूकंप</h2>
+  <ul>
+    <li>नीचे बैठें, ढकें और पकड़े रहें।</li>
+    <li>खिड़कियों और भारी वस्तुओं से दूर रहें।</li>
+    <li>यदि बाहर हों तो खुले स्थान में जाएँ।</li>
+    <li>लिफ्ट का उपयोग न करें।</li>
+    <li>भूकंप के बाद घायलों की जाँच करें।</li>
+  </ul>
+</section>
+
+<section id="fire-hi">
+  <h2>🔥 आग</h2>
+  <ul>
+    <li>धुएँ से बचने के लिए नीचे झुकें।</li>
+    <li>नाक और मुँह कपड़े से ढकें।</li>
+    <li>लिफ्ट का प्रयोग न करें।</li>
+    <li>कपड़ों में आग लगे तो लोटें।</li>
+    <li>सुरक्षित स्थान पर जाकर मदद लें।</li>
+  </ul>
+</section>
+
+<section id="cyclone-hi">
+  <h2>🌪 चक्रवात / तूफान</h2>
+  <ul>
+    <li>घर के अंदर सुरक्षित रहें।</li>
+    <li>खिड़कियों से दूर रहें।</li>
+    <li>आपातकालीन किट तैयार रखें।</li>
+    <li>बिजली के उपकरण बंद करें।</li>
+    <li>सरकारी निर्देशों का पालन करें।</li>
+  </ul>
+</section>
+
+<section id="heatwave-hi">
+  <h2>🌡 लू / गर्मी</h2>
+  <ul>
+    <li>अधिक मात्रा में पानी पिएँ।</li>
+    <li>दोपहर में बाहर जाने से बचें।</li>
+    <li>हल्के रंग के कपड़े पहनें।</li>
+    <li>ठंडी और छायादार जगह में रहें।</li>
+    <li>बुजुर्गों और बच्चों का ध्यान रखें।</li>
+  </ul>
+</section>
+
+<section id="pandemic-hi">
+  <h2>🦠 महामारी</h2>
+  <ul>
+    <li>स्वच्छता बनाए रखें।</li>
+    <li>आवश्यक हो तो मास्क पहनें।</li>
+    <li>भीड़-भाड़ से बचें।</li>
+    <li>स्वास्थ्य निर्देशों का पालन करें।</li>
+    <li>ज़रूरी दवाइयाँ रखें।</li>
+  </ul>
+</section>
+
+<section id="power-hi">
+  <h2>⚡ बिजली कटौती</h2>
+  <ul>
+    <li>बैटरी वाली लाइट का उपयोग करें।</li>
+    <li>मोबाइल पावर बैंक चार्ज रखें।</li>
+    <li>फ्रिज बार-बार न खोलें।</li>
+    <li>इलेक्ट्रॉनिक उपकरण बंद रखें।</li>
+    <li>शांत रहें और संसाधन बचाएँ।</li>
+  </ul>
+</section>
+
+<section id="kit-hi">
+  <h2>🎒 आपातकालीन किट</h2>
+  <ul>
+    <li>पीने का पानी</li>
+    <li>सूखा भोजन</li>
+    <li>प्राथमिक उपचार किट</li>
+    <li>टॉर्च और बैटरी</li>
+    <li>ज़रूरी दस्तावेज़</li>
+    <li>मोबाइल चार्जर / पावर बैंक</li>
+  </ul>
+</section>
+
+</div>
+
+<!-- Back to dashboard button -->
+<div style="text-align: center; margin: 20px 0;">
+  <a href="index.html">
+    <button class="btn-back">🔙 Back to Dashboard</button>
+  </a>
+</div>
+
+<footer>
+  <p>⚠️ यह गाइड बिना इंटरनेट के भी काम करती है।</p>
+</footer>
+
+<!-- 
+<script>
+let isEnglish = true;
+
+// Read alert type from URL
+const params = new URLSearchParams(window.location.search);
+const alertType = params.get("type"); // flood | earthquake | cyclone | fire ...
+
+function showGuide() {
+
+  const allSections = document.querySelectorAll("section");
+
+  // If NO alert type → show everything
+  if (!alertType) {
+    allSections.forEach(sec => sec.style.display = "block");
+    return;
+  }
+
+  // Hide all
+  allSections.forEach(sec => sec.style.display = "none");
+
+  // Show only selected disaster
+  const en = document.getElementById(alertType + "-en");
+  const hi = document.getElementById(alertType + "-hi");
+
+  if (isEnglish && en) en.style.display = "block";
+  if (!isEnglish && hi) hi.style.display = "block";
+}
+
+// Language toggle
+function toggleLanguage() {
+  isEnglish = !isEnglish;
+
+  document.getElementById("english").style.display = isEnglish ? "block" : "none";
+  document.getElementById("hindi").style.display = isEnglish ? "none" : "block";
+
+  document.querySelector(".lang-btn").innerText =
+    isEnglish ? "🌐 Switch to Hindi" : "🌐 Switch to English";
+
+  showGuide();
+}
+
+// Run on page load
+showGuide();
+</script> -->
+
+<script>
+let isEnglish = true;
+
+// Get alert type from URL
+const params = new URLSearchParams(window.location.search);
+const alertType = params.get("type"); // cyclone / flood / earthquake
+
+function showGuide() {
+  const allSections = document.querySelectorAll("section");
+
+  // If no alert type → show everything
+  if (!alertType) {
+    allSections.forEach(sec => sec.style.display = "block");
+    return;
+  }
+
+  // Hide all
+  allSections.forEach(sec => sec.style.display = "none");
+
+  // Show only selected alert
+  const en = document.getElementById(alertType + "-en");
+  const hi = document.getElementById(alertType + "-hi");
+
+  if (isEnglish && en) en.style.display = "block";
+  if (!isEnglish && hi) hi.style.display = "block";
+}
+
+// Language toggle
+function toggleLanguage() {
+  isEnglish = !isEnglish;
+
+  document.getElementById("english").style.display = isEnglish ? "block" : "none";
+  document.getElementById("hindi").style.display = isEnglish ? "none" : "block";
+
+  document.querySelector(".lang-btn").innerText =
+    isEnglish ? "🌐 Switch to Hindi" : "🌐 Switch to English";
+
+  showGuide();
+}
+
+// Run on load
+showGuide();
+</script>
+
+
+
+
+
+</body>
+</html>
